@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "shootingstars",
+	"version": "${version}",
+	"name": "Shooting Stars & Comets",
+	"description": "Client-side shooting stars, fireballs, meteor showers and comets in the sky, day and night. Press K or type /meteors for settings.",
+	"authors": [
+		"You"
+	],
+	"license": "CC0-1.0",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.shootingstars.client.ShootingStarsClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.18.0",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
