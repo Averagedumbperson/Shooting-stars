@@ -3,7 +3,7 @@
 	"id": "shootingstars",
 	"version": "${version}",
 	"name": "Shooting Stars & Comets",
-	"description": "Client-side shooting stars, fireballs, meteor showers and comets in the sky, day and night. Press K or type /meteors for settings.",
+	"description": "Client-side shooting stars, fireballs, meteor showers and comets in the sky, day and night, plus satellites, Starlink trains and space stations in orbit. Press K or type /meteors for settings.",
 	"authors": [
 		"You"
 	],

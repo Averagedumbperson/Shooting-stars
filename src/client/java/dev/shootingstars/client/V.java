@@ -3,6 +3,7 @@ package dev.shootingstars.client;
 /** Tiny immutable 3D vector. World axes: +X east, +Y up, +Z south. */
 record V(double x, double y, double z) {
 	static final V UP = new V(0, 1, 0);
+	static final V ZERO = new V(0, 0, 0);
 
 	static V fromElAz(double elevation, double azimuth) {
 		double ce = Math.cos(elevation);

@@ -172,4 +172,48 @@ final class Compat {
 		Object o = invoke(level, "isBrightOutside");
 		return o instanceof Boolean b ? b : null;
 	}
+
+	// ---- sound ------------------------------------------------------------------------------
+
+	private static boolean soundWarned;
+
+	/**
+	 * Plays one of the named vanilla sounds as a non-positional sound. Tries each name until one exists.
+	 * Everything is looked up by reflection, so a rename in the game can never crash anything.
+	 */
+	static boolean playSound(Object minecraft, String[] names, float volume, float pitch) {
+		try {
+			Class<?> se = Class.forName("net.minecraft.sounds.SoundEvents");
+			Object ev = null;
+			for (String n : names) {
+				try {
+					ev = se.getField(n).get(null);
+				} catch (Throwable ignored) { }
+				if (ev != null) break;
+			}
+			if (ev == null) throw new IllegalStateException("no sound event found among " + String.join(",", names));
+			Object real = invoke(ev, "value");
+			if (real == null) real = ev;
+			Class<?> ssi = Class.forName("net.minecraft.client.resources.sounds.SimpleSoundInstance");
+			Object inst = null;
+			for (Method m : ssi.getMethods()) {
+				if (m.getName().equals("forUI") && java.lang.reflect.Modifier.isStatic(m.getModifiers())
+						&& m.getParameterCount() == 3 && m.getParameterTypes()[0].isInstance(real)) {
+					inst = m.invoke(null, real, pitch, volume);
+					break;
+				}
+			}
+			if (inst == null) throw new IllegalStateException("no SimpleSoundInstance.forUI(event, pitch, volume)");
+			Object manager = invoke(minecraft, "getSoundManager");
+			if (manager == null) throw new IllegalStateException("no sound manager");
+			invoke(manager, "play", inst);
+			return true;
+		} catch (Throwable t) {
+			if (!soundWarned) {
+				soundWarned = true;
+				ShootingStarsClient.LOGGER.warn("[Shooting Stars] could not play meteor sounds: {}", String.valueOf(t));
+			}
+			return false;
+		}
+	}
 }
